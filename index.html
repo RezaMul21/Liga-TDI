@@ -63,7 +63,7 @@
     h1 { margin: 8px 0 0; font: 700 clamp(38px, 5vw, 56px)/.95 var(--mono); text-transform: uppercase; }
     .intro-copy { margin: 12px 0 0; color: var(--muted); font-size: 13px; }
 
-    /* 4 Kartu Statistik (Sesuai Referensi Penonton) */
+    /* 4 Kartu Statistik */
     .league-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px; }
     .stat-card { min-height: 84px; padding: 15px 17px; background: rgba(26,33,26,.94); border: 1px solid var(--line); border-radius: 6px; }
     .stat-value { display: block; color: var(--lime); font: 700 29px/.95 var(--mono); font-variant-numeric: tabular-nums; }
@@ -76,18 +76,19 @@
 
     /* Panel */
     .panel { overflow: hidden; background: rgba(26,33,26,.94); border: 1px solid var(--line); border-radius: 6px; animation: rise .45s ease both; }
-    .panel-head { min-height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 18px; border-bottom: 1px solid var(--line); }
+    .panel-head { min-height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 18px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
     .panel-title { margin: 0; font: 700 20px/1 var(--mono); text-transform: uppercase; }
     .panel-subtitle { margin-top: 5px; color: var(--muted); font-size: 11px; }
     .panel-body { padding: 18px; }
 
     /* Form & Tombol */
     .field-label { display: block; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 7px; }
-    .text-input, .score-input, .select-input { width: 100%; color: var(--ink); background: #111711; border: 1px solid #3a4438; border-radius: 4px; outline: none; transition: border-color .16s, box-shadow .16s; }
+    .text-input, .score-input, .select-input, .search-input { width: 100%; color: var(--ink); background: #111711; border: 1px solid #3a4438; border-radius: 4px; outline: none; transition: border-color .16s, box-shadow .16s; }
     .text-input { height: 40px; padding: 0 11px; }
     .score-input { width: 46px; height: 36px; padding: 0; text-align: center; font: 700 19px var(--mono); }
-    .select-input { height: 36px; width: auto; min-width: 135px; padding: 0 30px 0 10px; font-size: 12px; }
-    .text-input:focus, .score-input:focus, .select-input:focus { border-color: var(--lime); box-shadow: 0 0 0 2px rgba(195,245,106,.12); }
+    .select-input { height: 36px; width: auto; min-width: 125px; padding: 0 28px 0 10px; font-size: 12px; }
+    .search-input { height: 36px; width: 155px; padding: 0 10px; font-size: 12px; }
+    .text-input:focus, .score-input:focus, .select-input:focus, .search-input:focus { border-color: var(--lime); box-shadow: 0 0 0 2px rgba(195,245,106,.12); }
     .form-row { display: flex; gap: 8px; }
     .form-row .text-input { min-width: 0; flex: 1; }
     .button { border: 0; border-radius: 4px; font-weight: 700; transition: transform .15s, background .15s, border-color .15s; }
@@ -112,7 +113,7 @@
     .notice { margin-top: 10px; min-height: 17px; color: var(--coral); font-size: 11px; }
     .empty-inline { color: var(--muted); padding: 19px 16px; font-size: 12px; line-height: 1.5; }
 
-    /* Tabel Klasemen (Lengkap dengan GM & GK) */
+    /* Tabel Klasemen */
     .standings-wrap { overflow-x: auto; }
     .standings { width: 100%; border-collapse: collapse; white-space: nowrap; }
     .standings th { height: 38px; color: var(--muted); font-size: 9px; letter-spacing: .8px; text-align: right; text-transform: uppercase; border-bottom: 1px solid var(--line); }
@@ -133,14 +134,15 @@
     .form-empty { color: var(--muted); }
     .table-foot { display: flex; justify-content: space-between; gap: 12px; padding: 11px 16px; color: var(--muted); border-top: 1px solid var(--line); font-size: 10px; }
 
-    /* Jadwal Pertandingan (Grid Kartu Penonton + Form Input Admin) */
+    /* Jadwal Pertandingan & Filter Toolbar */
     .fixture-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .filter-group { display: flex; align-items: center; gap: 6px; }
     .fixture-list { display: grid; }
     .round-block + .round-block { border-top: 1px solid var(--line); }
     .round-heading { display: flex; justify-content: space-between; align-items: center; padding: 11px 18px; color: var(--lime); background: rgba(195,245,106,.045); border-bottom: 1px solid var(--line); font: 700 14px var(--mono); text-transform: uppercase; }
     .round-heading small { color: var(--muted); font: 500 10px var(--body); text-transform: none; }
 
-    /* Kartu Penonton (Persis Referensi) */
+    /* Kartu Penonton */
     .fixture-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; padding: 12px; }
     .fixture-card { min-height: 88px; display: grid; grid-template-columns: minmax(0,1fr) 58px minmax(0,1fr); gap: 8px; align-items: center; padding: 12px; background: rgba(255,255,255,.025); border: 1px solid rgba(255,255,255,.07); border-radius: 5px; }
     .fixture-card.played { background: rgba(195,245,106,.075); border-color: rgba(195,245,106,.34); box-shadow: inset 3px 0 0 rgba(195,245,106,.65); }
@@ -228,6 +230,7 @@
       .admin-fixture { grid-template-columns: minmax(0,1fr) 110px minmax(0,1fr); gap: 5px; padding: 12px 11px; }
       .fixture-action { grid-column: 2; justify-content: center; margin-top: -3px; }
       .score-input { width: 36px; height: 34px; }
+      .search-input { width: 130px; }
       .table-foot { font-size: 9px; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
@@ -241,7 +244,7 @@
         <span class="brand-name">Matchday<small id="brand-caption">FC 26 LIGA</small></span>
       </a>
 
-      <!-- Dropdown Pemilih Turnamen (Tampil untuk Penonton & Admin) -->
+      <!-- Dropdown Pemilih Turnamen -->
       <div class="tournament-switcher">
         <select class="tournament-select" id="tournament-selector" aria-label="Pilih Turnamen"></select>
         <button class="button button-primary hidden" id="new-tournament-btn" type="button" style="min-height:34px; padding:0 12px; font-size:11px;">+ Turnamen Baru</button>
@@ -326,14 +329,26 @@
           <div class="panel-head">
             <div><h2 class="panel-title" id="fixtures-title">Jadwal Pertandingan</h2><div class="panel-subtitle" id="fixture-summary">Memuat jadwal...</div></div>
             <div class="fixture-toolbar">
-              <label class="field-label" for="round-filter" style="margin:0">Pekan</label>
-              <select class="select-input" id="round-filter" aria-label="Filter pekan" style="min-width:110px;"><option value="all">Semua</option></select>
-              <label class="field-label" for="match-status-filter" style="margin:0">Status</label>
-              <select class="select-input" id="match-status-filter" aria-label="Filter status pertandingan">
-                <option value="all">Semua status</option>
-                <option value="pending">Belum bertanding</option>
-                <option value="played">Sudah bertanding</option>
-              </select>
+              <div class="filter-group">
+                <label class="field-label" for="player-filter" style="margin:0">Pemain</label>
+                <select class="select-input" id="player-filter" aria-label="Filter nama pemain" style="min-width:130px;"><option value="all">Semua pemain</option></select>
+              </div>
+              <div class="filter-group">
+                <input class="search-input" id="player-search" type="search" placeholder="Cari nama..." aria-label="Cari nama pemain">
+              </div>
+              <div class="filter-group">
+                <label class="field-label" for="round-filter" style="margin:0">Pekan</label>
+                <select class="select-input" id="round-filter" aria-label="Filter pekan" style="min-width:105px;"><option value="all">Semua</option></select>
+              </div>
+              <div class="filter-group">
+                <label class="field-label" for="match-status-filter" style="margin:0">Status</label>
+                <select class="select-input" id="match-status-filter" aria-label="Filter status pertandingan">
+                  <option value="all">Semua status</option>
+                  <option value="pending">Belum bertanding</option>
+                  <option value="played">Sudah bertanding</option>
+                </select>
+              </div>
+              <button class="button button-secondary hidden" id="reset-filters-btn" type="button" style="min-height:36px;">Reset</button>
             </div>
           </div>
           <div id="fixture-area"></div>
@@ -439,6 +454,8 @@
       currentTournamentId = id;
       state = normalizeState(allTournaments[id]);
       updateUrlParameter(id);
+      byId('player-filter').value = 'all';
+      byId('player-search').value = '';
       renderTournamentSelector();
       render();
     }
@@ -511,6 +528,8 @@
       currentTournamentId = newId;
       state = newData;
       updateUrlParameter(newId);
+      byId('player-filter').value = 'all';
+      byId('player-search').value = '';
       save();
       renderTournamentSelector();
       render();
@@ -651,7 +670,6 @@
       byId('team-form').querySelector('button').disabled = state.teams.length >= 20;
     }
 
-    // Tabel klasemen lengkap dengan kolom GM & GK seperti referensi penonton
     function renderStandings() {
       const rows = standings();
       byId('standing-count').textContent = rows.length;
@@ -699,6 +717,15 @@
         <footer class="report-foot"><span>Menang 3 poin · Seri 1 poin</span><span>Matchday · FC 26 Liga Manager</span></footer>`;
     }
 
+    function renderPlayerFilter() {
+      const filter = byId('player-filter');
+      const previous = filter.value;
+      const sortedTeams = [...state.teams].sort((a, b) => a.localeCompare(b, 'id'));
+      filter.innerHTML = '<option value="all">Semua pemain</option>' + sortedTeams.map((team) => `<option value="${escapeHTML(team)}">${escapeHTML(team)}</option>`).join('');
+      filter.value = sortedTeams.includes(previous) ? previous : 'all';
+      filter.disabled = sortedTeams.length === 0;
+    }
+
     function renderRoundFilter() {
       const filter = byId('round-filter');
       const previous = filter.value;
@@ -710,29 +737,43 @@
 
     function renderFixtures() {
       const done = playedMatches().length;
-      byId('fixture-summary').textContent = state.matches.length
-        ? `${done} dari ${state.matches.length} pertandingan selesai`
-        : 'Belum ada jadwal pertandingan';
       const area = byId('fixture-area');
       if (!state.matches.length) {
+        byId('fixture-summary').textContent = 'Belum ada jadwal pertandingan';
         area.innerHTML = '<div class="empty-state"><h3>Belum ada jadwal</h3><p>Jadwal pertandingan belum tersedia.</p></div>';
         return;
       }
+
+      const selectedPlayer = byId('player-filter').value;
+      const searchQuery = byId('player-search').value.trim().toLocaleLowerCase('id');
       const selectedRound = byId('round-filter').value;
       const selectedStatus = byId('match-status-filter').value;
+
+      const hasActiveFilter = selectedPlayer !== 'all' || searchQuery !== '' || selectedRound !== 'all' || selectedStatus !== 'all';
+      byId('reset-filters-btn').classList.toggle('hidden', !hasActiveFilter);
+
       const matchesToShow = state.matches.filter((match) => {
+        const matchesPlayer = selectedPlayer === 'all' || match.home === selectedPlayer || match.away === selectedPlayer;
+        const matchesSearch = !searchQuery
+          || match.home.toLocaleLowerCase('id').includes(searchQuery)
+          || match.away.toLocaleLowerCase('id').includes(searchQuery);
         const matchesRound = selectedRound === 'all' || match.round === Number(selectedRound);
         const played = Number.isInteger(match.homeScore) && Number.isInteger(match.awayScore);
         const matchesStatus = selectedStatus === 'all' || (selectedStatus === 'played' ? played : !played);
-        return matchesRound && matchesStatus;
+        return matchesPlayer && matchesSearch && matchesRound && matchesStatus;
       });
+
+      byId('fixture-summary').textContent = hasActiveFilter
+        ? `Menampilkan ${matchesToShow.length} pertandingan (total ${done}/${state.matches.length} selesai)`
+        : `${done} dari ${state.matches.length} pertandingan selesai`;
+
       if (!matchesToShow.length) {
-        area.innerHTML = '<div class="empty-state"><h3>Tidak ada pertandingan</h3><p>Tidak ada pertandingan yang sesuai dengan filter ini.</p></div>';
+        area.innerHTML = '<div class="empty-state"><h3>Tidak ada pertandingan</h3><p>Tidak ada jadwal yang cocok dengan filter nama/pekan saat ini.</p></div>';
         return;
       }
       const rounds = [...new Set(matchesToShow.map((match) => match.round))].sort((a, b) => a - b);
 
-      // TAMPILAN PENONTON: Grid Kartu Kandang / Tandang sesuai referensi
+      // TAMPILAN PENONTON
       if (!isAdmin) {
         area.innerHTML = `<div class="fixture-list">${rounds.map((round) => {
           const matches = matchesToShow.filter((match) => match.round === round);
@@ -745,7 +786,7 @@
         return;
       }
 
-      // TAMPILAN ADMIN: Form Input Skor Langsung
+      // TAMPILAN ADMIN
       area.innerHTML = `<div class="fixture-list">${rounds.map((round) => {
         const roundMatches = matchesToShow.filter((match) => match.round === round);
         const completed = roundMatches.filter((match) => Number.isInteger(match.homeScore) && Number.isInteger(match.awayScore)).length;
@@ -769,7 +810,6 @@
       byId('league-name').value = state.leagueName || '';
       byId('double-round').checked = Boolean(state.doubleRound);
 
-      // Update 4 Kartu Statistik
       byId('stat-teams').textContent = state.teams.length;
       byId('stat-played').textContent = completed;
       byId('stat-total').textContent = state.matches.length;
@@ -781,6 +821,7 @@
 
       if (isAdmin) renderTeams();
       renderStandings();
+      renderPlayerFilter();
       renderRoundFilter();
       renderFixtures();
     }
@@ -962,8 +1003,18 @@
       save(); render(); showToast(`${state.matches.length} pertandingan siap dimainkan`);
     });
 
+    // Event listener untuk semua filter jadwal
+    byId('player-filter').addEventListener('change', renderFixtures);
+    byId('player-search').addEventListener('input', renderFixtures);
     byId('round-filter').addEventListener('change', renderFixtures);
     byId('match-status-filter').addEventListener('change', renderFixtures);
+    byId('reset-filters-btn').addEventListener('click', () => {
+      byId('player-filter').value = 'all';
+      byId('player-search').value = '';
+      byId('round-filter').value = 'all';
+      byId('match-status-filter').value = 'all';
+      renderFixtures();
+    });
 
     byId('fixture-area').addEventListener('submit', (event) => {
       if (!isAdmin) return;
